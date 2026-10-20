@@ -10,6 +10,7 @@ RUN apt-get update && apt-get install -y \
     libjpeg62-turbo-dev \
     libfreetype6-dev \
     zlib1g-dev \
+    libicu-dev \
     libonig-dev \
     unixodbc unixodbc-dev \
     gcc g++ make autoconf libc-dev pkg-config git wget \
@@ -17,7 +18,7 @@ RUN apt-get update && apt-get install -y \
     nano \
     iputils-ping \
     && docker-php-ext-configure gd --with-freetype --with-jpeg \
-    && docker-php-ext-install mbstring zip gd \
+    && docker-php-ext-install mbstring zip gd intl \
     && apt-get clean && rm -rf /var/lib/apt/lists/*
 
 # Agrega la clave y el repo de Microsoft para msodbcsql18
