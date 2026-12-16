@@ -63,6 +63,11 @@ El script comprueba las etiquetas `latest` (PHP 8.4) y `8.2`, incluidas las
 extensiones `sqlsrv` y `pdo_sqlsrv`, el driver PDO, Composer y la configuración
 de Apache. Si una comprobación falla, el script termina con error.
 
+La imagen externa `nucleoelectrica/apache8.3-mssql-composer:latest` se prueba
+por separado con `bash test_external.sh` desde la raíz del repositorio. Este
+script la actualiza desde Docker Hub y comprueba PHP 8.3, `sqlsrv`, `pdo_sqlsrv`,
+Composer y Apache.
+
 Para las imágenes de `php_composer`, ejecuta `bash build.sh` y luego `bash test.sh`
 desde ese directorio. La prueba valida las versiones de PHP, las extensiones
 `bcmath` y `gd` (incluidos JPEG y FreeType), Composer y la configuración de Apache.
