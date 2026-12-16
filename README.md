@@ -51,6 +51,24 @@ Los scripts de shell en el directorio `scripts/` proporcionan funciones reutiliz
    ./push.sh
    ```
 
+### Comprobar las imágenes de Laravel con SQL Server
+
+Después de construir las imágenes en `api_laravel_sqlsrv`, ejecuta:
+
+   ```bash
+   bash test.sh
+   ```
+
+El script comprueba las etiquetas `latest` (PHP 8.4) y `8.2`, incluidas las
+extensiones `sqlsrv` y `pdo_sqlsrv`, el driver PDO, Composer y la configuración
+de Apache. Si una comprobación falla, el script termina con error.
+
+Para las imágenes de `php_composer`, ejecuta `bash build.sh` y luego `bash test.sh`
+desde ese directorio. La prueba valida las versiones de PHP, las extensiones
+`bcmath` y `gd` (incluidos JPEG y FreeType), Composer y la configuración de Apache.
+Ambos scripts muestran un resumen final y esperan Enter si se ejecutan en una
+terminal interactiva.
+
 ## Contribución
 
 Las contribuciones son bienvenidas. Si deseas agregar una nueva imagen o script, sigue estos pasos:
