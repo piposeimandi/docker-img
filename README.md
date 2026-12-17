@@ -59,6 +59,20 @@ Antes de publicar imágenes, ejecuta desde la raíz del repositorio:
    bash prepare_ticket.sh
    ```
 
+Para comprobar si las imágenes de Docker Hub incorporan la versión actual de PHP
+de sus imágenes base oficiales, ejecuta desde la raíz:
+
+   ```bash
+   bash check_php_updates.sh
+   ```
+
+El script descarga las imágenes y compara la versión exacta de PHP en las cuatro
+imágenes propias con `php:8.2-apache` o `php:8.4-apache`, según corresponda.
+También consulta la última serie oficial (`php:apache`) y la imagen externa PHP
+8.3; esta última no se modifica ni se publica. Termina con error si detecta
+diferencias o no puede verificar alguna imagen. La comprobación no construye ni
+publica imágenes.
+
 El script genera un archivo en
 `docs/tickets/ticket-update-docker-images-<fecha>.html` con el texto del ticket
 y las etiquetas de resguardo previstas. El HTML se puede
