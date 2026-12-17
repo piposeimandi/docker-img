@@ -51,6 +51,63 @@ Los scripts de shell en el directorio `scripts/` proporcionan funciones reutiliz
    ./push.sh
    ```
 
+### Preparar el ticket de actualización
+
+Antes de publicar imágenes, ejecuta desde la raíz del repositorio:
+
+   ```bash
+   bash prepare_ticket.sh
+   ```
+
+El script genera un archivo en
+`docs/tickets/ticket-update-docker-images-<fecha>.html` con el texto del ticket
+y las etiquetas de resguardo previstas. El HTML se puede
+copiar en el editor de texto enriquecido de GLPI. También se puede indicar otra
+ruta de salida, por ejemplo:
+
+   ```bash
+   bash prepare_ticket.sh C:/Users/usuario/Desktop/ticket.html
+   ```
+
+### Publicación completa con resguardos
+
+Desde la raíz, ejecuta:
+
+   ```bash
+   bash release.sh
+   ```
+
+El flujo solicita confirmación y luego construye y prueba las imágenes de API
+Laravel/SQL Server y PHP con Composer. Si todas las pruebas pasan, genera el
+HTML del ticket con las etiquetas de resguardo previstas, crea y verifica etiquetas
+`rollback-<release-id>-<tag>` para las cuatro imágenes propias, y finalmente
+publica las imágenes nuevas. Si falla una compilación, una prueba o un
+resguardo, el flujo se detiene antes de publicar imágenes nuevas. La imagen
+externa PHP 8.3 no se construye, respalda ni publica mediante este flujo.
+
+Se requiere iniciar sesión en Docker Hub con permisos de publicación antes de
+ejecutarlo (`docker login`). Para una ejecución no interactiva se requiere
+confirmación explícita: `CONFIRM_RELEASE=1 bash release.sh`.
+
+Para revertir una aplicación, configura su contenedor con la etiqueta
+`rollback-<release-id>-<tag>` indicada en el ticket. Conserva esas etiquetas en
+Docker Hub; puedes configurar el patrón `rollback-.*` como inmutable para
+evitar sobrescrituras accidentales.
+
+Los scripts `push.sh` también crean y verifican resguardos antes de publicar
+sus imágenes si se ejecutan por separado. La imagen externa
+`nucleoelectrica/apache8.3-mssql-composer:latest` no forma parte del resguardo
+ni de la publicación automática porque no está bajo el control de este
+repositorio.
+
+Para aplicar un rollback con Docker Compose, configura el servicio para usar la
+etiqueta de resguardo que figura en el ticket y ejecuta:
+
+   ```bash
+   docker compose pull
+   docker compose up -d
+   ```
+
 ### Comprobar las imágenes de Laravel con SQL Server
 
 Después de construir las imágenes en `api_laravel_sqlsrv`, ejecuta:
